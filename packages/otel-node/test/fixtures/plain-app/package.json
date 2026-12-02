@@ -1,0 +1,10 @@
+{
+  "name": "plain-api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "dependencies": {
+    "express": "^4.21.0",
+    "openai": "^4.77.0"
+  }
+}

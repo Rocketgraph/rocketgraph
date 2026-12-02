@@ -1,0 +1,11 @@
+apiVersion: 1
+datasources:
+  - name: Tempo
+    type: tempo
+    url: http://tempo:3200
+  - name: Loki
+    type: loki
+    url: http://loki:3100
+  - name: Mimir
+    type: prometheus
+    url: http://mimir:9009/prometheus
