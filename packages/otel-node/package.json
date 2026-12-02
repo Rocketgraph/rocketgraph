@@ -1,7 +1,7 @@
 {
   "name": "@rgraph/otel-node",
-  "version": "0.4.1",
-  "description": "AI agent that auto-instruments any Node.js backend with OpenTelemetry. Reads your code, understands your setup, writes the right instrumentation.",
+  "version": "0.5.0",
+  "description": "Detects a Grafana stack and instruments any Node.js backend with OpenTelemetry: auto-instrumentation, spans at the important places, and optional GenAI/agent telemetry (--ai).",
   "license": "MIT",
   "bin": {
     "otel-node": "dist/cli.js"
@@ -14,7 +14,8 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test test/otel-node.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.52.0",
@@ -23,6 +24,9 @@
     "ora": "^8.2.0"
   },
   "devDependencies": {
+    "@opentelemetry/api": "~1.9.0",
+    "@opentelemetry/sdk-metrics": "^2.12.1",
+    "@opentelemetry/sdk-trace-node": "^2.12.1",
     "@types/node": "^22.15.0",
     "typescript": "^5.8.0"
   },
@@ -41,6 +45,10 @@
     "fastify",
     "nestjs",
     "koa",
-    "hapi"
+    "hapi",
+    "grafana",
+    "alloy",
+    "genai",
+    "llm"
   ]
 }

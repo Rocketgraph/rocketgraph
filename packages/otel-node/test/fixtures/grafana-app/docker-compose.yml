@@ -1,0 +1,40 @@
+# Grafana LGTM stack: Alloy receives OTLP and fans out to Loki, Tempo and Mimir.
+services:
+  shop:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://shop:shop@postgres:5432/shop
+    depends_on:
+      - alloy
+      - postgres
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+
+  alloy:
+    image: grafana/alloy:v1.5.1
+    command: run /etc/alloy/config.alloy
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+
+  loki:
+    image: grafana/loki:3.3.2
+  tempo:
+    image: grafana/tempo:2.6.1
+  mimir:
+    image: grafana/mimir:2.14.2
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning

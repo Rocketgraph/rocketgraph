@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { detectAiSdks, type AiSdk } from "./ai.js";
 
 export type Framework =
   | "express"
@@ -31,6 +32,12 @@ export interface ProjectInfo {
   entryPoint: string | null;
   instrumentationPath: string;
   srcDir: string | null;
+  /** package.json "type": decides require() vs import in generated JS. */
+  moduleType: "commonjs" | "module";
+  /** compilerOptions.moduleResolution (or module) from tsconfig.json, if any. */
+  tsModuleResolution: string | null;
+  /** LLM SDKs found in package.json (used by --ai). */
+  aiSdks: AiSdk[];
 }
 
 const FRAMEWORK_DETECTORS: Record<string, Framework> = {
@@ -391,6 +398,18 @@ function hasExistingOtel(deps: Set<string>): boolean {
   );
 }
 
+function detectTsModuleResolution(projectDir: string): string | null {
+  const tsconfigPath = path.join(projectDir, "tsconfig.json");
+  if (!fs.existsSync(tsconfigPath)) return null;
+  const text = fs.readFileSync(tsconfigPath, "utf-8");
+  // tsconfig allows comments, so read the two fields with a regex instead of JSON.parse.
+  const resolution = text.match(/"moduleResolution"\s*:\s*"([^"]+)"/);
+  if (resolution) return resolution[1];
+  const moduleKind = text.match(/"module"\s*:\s*"([^"]+)"/);
+  if (moduleKind) return moduleKind[1];
+  return null;
+}
+
 export function detectProject(projectDir: string): ProjectInfo {
   const pkg = readPackageJson(projectDir);
   if (!pkg) {
@@ -421,5 +440,8 @@ export function detectProject(projectDir: string): ProjectInfo {
     entryPoint,
     instrumentationPath,
     srcDir,
+    moduleType: pkg.type === "module" ? "module" : "commonjs",
+    tsModuleResolution: detectTsModuleResolution(projectDir),
+    aiSdks: detectAiSdks(Array.from(deps)),
   };
 }
