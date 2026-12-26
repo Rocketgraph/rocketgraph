@@ -1,0 +1,53 @@
+6400 incoming lines, 572 truly new; 5347 exact template matches
+
+asking claude-haiku-5-5: 3054 distinct questions, 3054 not cached yet ...
+
+PURE CLAUDE (every unmatched template asked): calls 668, false alarms 43, missed 8, accuracy 0.9920
+
+ALGORITHM ALONE (no Claude)
+
+algorithm     calls  false alarms  missed new  accuracy
+tfidf             0           421          28    0.9298
+word_ngram        0            14         121    0.9789
+char_3gram        0            34          93    0.9802
+fuzzy_edit        0            62          34    0.9850
+fuzzy_set         0            18         173    0.9702
+encoder           0            21         137    0.9753
+
+ALGORITHM + CLAUDE WHEN UNSURE (unsure = within ±0.05 of its threshold; drain3 = disagrees with exact)
+
+algorithm     calls  false alarms  missed new  accuracy
+drain3          380           345           1    0.9459
+tfidf            29           408           9    0.9348
+word_ngram       53            14          72    0.9866
+char_3gram      319            29          14    0.9933
+fuzzy_edit       96            44           8    0.9919
+fuzzy_set        71            12         104    0.9819
+encoder         157             8          67    0.9883
+
+ALGORITHM + CLAUDE WHEN UNSURE (unsure = within ±0.10 of its threshold; drain3 = disagrees with exact)
+
+algorithm     calls  false alarms  missed new  accuracy
+drain3          380           345           1    0.9459
+tfidf            72           355           4    0.9439
+word_ngram      111            11          56    0.9895
+char_3gram      400            25           7    0.9950
+fuzzy_edit      380            49           4    0.9917
+fuzzy_set       332             8          32    0.9938
+encoder         517            28           5    0.9948
+
+ALGORITHM + CLAUDE WHEN UNSURE (unsure = within ±0.20 of its threshold; drain3 = disagrees with exact)
+
+algorithm     calls  false alarms  missed new  accuracy
+drain3          380           345           1    0.9459
+tfidf           172           318           1    0.9502
+word_ngram      370             8          25    0.9948
+char_3gram      513            26           5    0.9952
+fuzzy_edit      490            47           5    0.9919
+fuzzy_set       522            37           5    0.9934
+encoder         607            27           5    0.9950
+
+CLAUDE COST AND TIME (claude-haiku-5-5, 3054 calls)
+
+  tokens in 3,523,439  out 1,009,637 (incl. thinking)   cost $0.857  = $0.28 per 1,000 calls
+  latency per call: median 1682 ms, p90 3765 ms

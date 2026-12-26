@@ -1,0 +1,58 @@
+6400 incoming lines: 572 are a NEW event, 5828 a known one
+exact template matches: 5347 lines; unique unmatched templates sent to Claude: 668
+retrieval: the right known event was among Claude's candidates for 404/404 unmatched templates of known events
+
+
+PER INCOMING LINE, positive = NEW (n=6400)
+
+method                    TP    FP    TN    FN    acc  bal acc  precision  recall
+exact                    572   481  5347     0   0.92     0.96       0.54    1.00
+drain3                   570   336  5492     2   0.95     0.97       0.63    1.00
+tfidf                    544   421  5407    28   0.93     0.94       0.56    0.95
+word_ngram               451    14  5814   121   0.98     0.89       0.97    0.79
+char_3gram               479    34  5794    93   0.98     0.92       0.93    0.84
+fuzzy_edit               538    62  5766    34   0.98     0.96       0.90    0.94
+fuzzy_set                399    18  5810   173   0.97     0.85       0.96    0.70
+encoder                  435    21  5807   137   0.98     0.88       0.95    0.76
+claude                   564    43  5785     8   0.99     0.99       0.93    0.99
+encoder->claude          564    44  5784     8   0.99     0.99       0.93    0.99
+
+PER UNIQUE TEMPLATE, positive = NEW (n=1161)
+
+method                    TP    FP    TN    FN    acc  bal acc  precision  recall
+exact                    264   404   493     0   0.65     0.77       0.40    1.00
+drain3                   262   154   743     2   0.87     0.91       0.63    0.99
+tfidf                    255   353   544     9   0.69     0.79       0.42    0.97
+word_ngram               210    11   886    54   0.94     0.89       0.95    0.80
+char_3gram               218    26   871    46   0.94     0.90       0.89    0.83
+fuzzy_edit               254    49   848    10   0.95     0.95       0.84    0.96
+fuzzy_set                167    15   882    97   0.90     0.81       0.92    0.63
+encoder                  200    16   881    64   0.93     0.87       0.93    0.76
+claude                   257    30   867     7   0.97     0.97       0.90    0.97
+encoder->claude          257    31   866     7   0.97     0.97       0.89    0.97
+
+Claude calls: 668 without the gate, 518 with encoder < 0.8 -> new
+  (out of 6400 incoming lines)
+
+system       incoming new lines  calls
+Android           400        19     25
+Apache            400         0      0
+BGL               400       200     47
+HDFS              400         1      9
+HPC               400       148     63
+Hadoop            400         0      0
+HealthApp         400        21     20
+Linux             400       116     93
+Mac               400        36     53
+OpenSSH           400         1      4
+OpenStack         400         0      8
+Proxifier         400        26    138
+Spark             400         0      0
+Thunderbird       400         1      1
+Windows           400         0    204
+Zookeeper         400         3      3
+
+CLAUDE COST AND TIME (claude-haiku-5-5, 668 calls)
+
+  tokens in 682,812  out 202,195 (incl. thinking)   cost $0.169  = $0.25 per 1,000 calls
+  latency per call: median 1599 ms, p90 3530 ms

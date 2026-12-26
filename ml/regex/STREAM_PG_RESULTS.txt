@@ -1,0 +1,20 @@
+streamed 6400 incoming lines; 199 are the first sighting of an event
+
+setup                         memory  calls  false alarms  missed new  accuracy
+pure Claude                       no    668           415           7    0.9341
+                                 yes    668            30          16    0.9928
+char_3gram ±0.10 -> Claude        no    400           398           7    0.9367
+                                 yes    345            18          15    0.9948
+encoder ±0.20 -> Claude           no    607           400           5    0.9367
+                                 yes    642            22          16    0.9941
+
+POSTGRES QUERY TIME (per query)
+
+  exact            n= 19200  median   0.48 ms  p90   1.72 ms
+  pgvector top20   n=  1336  median   3.65 ms  p90   7.94 ms
+  pg_trgm top20    n=   668  median   6.04 ms  p90  13.39 ms
+
+CLAUDE COST AND TIME (claude-haiku-5-5, 1013 calls)
+
+  tokens in 1,124,109  out 325,811 (incl. thinking)   cost $0.275  = $0.27 per 1,000 calls
+  latency per call: median 1637 ms, p90 3796 ms

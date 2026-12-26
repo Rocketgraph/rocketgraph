@@ -1,0 +1,203 @@
+dataset	kind	template_a	template_b	lines_a	lines_b	drain3	regex	tfidf	word_ngram	char_3gram	fuzzy_edit	fuzzy_set	encoder
+Android	opposite	*** register callback for <*>@<*>	*** unregister callback for <*>@<*>	1	1	1	0	0	0	1	0	1	0
+Android	opposite	Releasing suspend blocker "PowerManagerService.WakeLocks".	Acquiring suspend blocker "PowerManagerService.WakeLocks".	33	33	0	0	0	1	1	1	1	1
+Android	opposite	The change in focus caused us to need to do a layout begin	The change in focus caused us to need to do a layout end	6	6	1	0	1	1	1	1	1	1
+Android	opposite	updateClipping isOverlap:false, getTopPadding=<*>.<*>, Translation=<*>.<*>	updateClipping isOverlap:true, getTopPadding=<*>.<*>, Translation=<*>.<*>	52	13	1	0	0	1	1	1	1	1
+Android	opposite	updateLightsLocked,mInCall =false,mScreenOn = true,ledNotification == null?false	updateLightsLocked,mInCall =false,mScreenOn = true,ledNotification == null?true	2	4	1	0	1	1	1	1	1	1
+Android	opposite	animateCollapsePanels:flags=<*>, force=false, delayed=false, mExpandedVisible=false	animateCollapsePanels:flags=<*>, force=false, delayed=false, mExpandedVisible=true	5	1	1	0	1	1	1	1	1	1
+Android	opposite	flingToHeight: vel=<*>.<*>, expand=false, target=<*>.<*>, collapseSpeedUpFactor=<*>.<*>, expandBecauseOfFalsing=false	flingToHeight: vel=<*>.<*>, expand=true, target=<*>.<*>, collapseSpeedUpFactor=<*>.<*>, expandBecauseOfFalsing=false	1	1	1	0	1	1	1	1	1	1
+Android	other word	getLastAudibleStreamVolume  treamType: <*>	getStreamVolume  treamType: <*>	9	1	0	0	0	0	0	0	0	1
+Android	other word	getRunningAppProcesses: caller <*> does not hold REAL_GET_TASKS; limiting output	getTasks: caller <*> does not hold REAL_GET_TASKS; limiting output	81	37	0	0	1	1	0	1	1	1
+Android	opposite	HBM brightnessIn =<*>	HBM brightnessOut =<*>	85	85	1	0	0	0	0	0	1	1
+Android	opposite	interceptKeyTq keycode=<*> interactive=true keyguardActive=false policyFlags=<*> down false canceled false	interceptKeyTq keycode=<*> interactive=true keyguardActive=false policyFlags=<*> down true canceled false	7	7	1	0	1	1	1	1	1	1
+Android	other word	logNotificationVisibilityChanges runInThread over	logNotificationVisibilityChanges runInThread start	6	6	1	0	0	0	1	0	1	1
+Android	opposite	onInterceptTouchEvent MotionEvent { action=ACTION_DOWN, actionButton=<*>, id[<*>]=<*>, x[<*>]=<*>.<*>, y[<*>]=<*>.<*>, toolType[<*>]=TOOL_TYPE_FINGER, buttonState=<*>, metaState=<*>, flags=<*>, edgeFlags=<*>, pointerCount=<*>, historySize=<*>, eventTime=<*>, downTime=<*>, deviceId=<*>, source=<*> }, mBlockTouches=false	onInterceptTouchEvent MotionEvent { action=ACTION_UP, actionButton=<*>, id[<*>]=<*>, x[<*>]=<*>.<*>, y[<*>]=<*>.<*>, toolType[<*>]=TOOL_TYPE_FINGER, buttonState=<*>, metaState=<*>, flags=<*>, edgeFlags=<*>, pointerCount=<*>, historySize=<*>, eventTime=<*>, downTime=<*>, deviceId=<*>, source=<*> }, mBlockTouches=false	2	2	1	0	1	1	1	1	1	1
+BGL	other word	<*> torus receiver z+ input pipe error(s) (dcr <*>) detected and corrected	<*> torus receiver x+ input pipe error(s) (dcr <*>) detected and corrected	2	1	1	0	0	1	1	1	1	1
+BGL	other word	<*> torus receiver z+ input pipe error(s) (dcr <*>) detected and corrected	<*> torus receiver y+ input pipe error(s) (dcr <*>) detected and corrected	2	1	1	0	0	1	1	1	1	1
+BGL	other word	critical input interrupt (unit=<*> bit=<*>): warning for torus y+ wire	critical input interrupt (unit=<*> bit=<*>): warning for torus z- wire	1	1	1	0	0	1	1	1	1	1
+BGL	other word	data address: <*>	instruction address: <*>	8	21	0	0	0	0	0	0	0	0
+BGL	other word	<*> torus receiver x+ input pipe error(s) (dcr <*>) detected and corrected	<*> torus receiver y+ input pipe error(s) (dcr <*>) detected and corrected	1	1	1	0	0	1	1	1	1	1
+HPC	other word	halt  (command <*>)	risBoot  (command <*>)	3	1	0	0	0	0	0	0	0	0
+HPC	other word	halt  (command <*>)	boot  (command <*>)	3	67	0	0	0	0	0	0	0	0
+HPC	other word	halt  (command <*>)	wait  (command <*>)	3	66	0	0	0	0	0	0	1	0
+HPC	other word	halt  (command <*>)	bootGenvmunix  (command <*>)	3	2	0	0	0	0	0	0	0	0
+HPC	other word	halt  (command <*>)	clusterAddMember  (command <*>)	3	2	0	0	0	0	0	0	0	0
+HPC	other word	NIFF: node node-<*> has detected an available network connection on network <*> via interface alt0	NIFF: node node-<*> has detected an available network connection on network <*> via interface ee0	44	45	1	0	1	1	1	1	1	1
+HPC	other word	NIFF: node node-<*> has detected an available network connection on network <*> via interface alt0	NIFF: node node-<*> has detected an available network connection on network <*> via interface scip0	44	2	1	0	1	1	1	1	1	1
+HPC	other word	NIFF: node node-<*> has detected an available network connection on network <*> via interface ee0	NIFF: node node-<*> has detected an available network connection on network <*> via interface scip0	45	2	1	0	1	1	1	1	1	1
+HPC	other word	risBoot  (command <*>)	boot  (command <*>)	1	67	0	0	0	0	1	0	1	0
+HPC	other word	risBoot  (command <*>)	wait  (command <*>)	1	66	0	0	0	0	0	0	0	0
+HPC	other word	risBoot  (command <*>)	bootGenvmunix  (command <*>)	1	2	0	0	0	0	0	0	0	0
+HPC	other word	risBoot  (command <*>)	clusterAddMember  (command <*>)	1	2	0	0	0	0	0	0	0	0
+HPC	other word	boot  (command <*>)	wait  (command <*>)	67	66	0	0	0	0	0	0	0	0
+HPC	other word	boot  (command <*>)	bootGenvmunix  (command <*>)	67	2	0	0	0	0	0	0	0	0
+HPC	other word	boot  (command <*>)	clusterAddMember  (command <*>)	67	2	0	0	0	0	0	0	0	0
+HPC	other word	wait  (command <*>)	bootGenvmunix  (command <*>)	66	2	0	0	0	0	0	0	0	0
+HPC	other word	wait  (command <*>)	clusterAddMember  (command <*>)	66	2	0	0	0	0	0	0	0	0
+HPC	other word	bootGenvmunix  (command <*>)	clusterAddMember  (command <*>)	2	2	0	0	0	0	0	0	0	0
+Hadoop	other word	attempt_<*> TaskAttempt Transitioned from RUNNING to FAIL_CONTAINER_CLEANUP	attempt_<*> TaskAttempt Transitioned from RUNNING to SUCCESS_CONTAINER_CLEANUP	2	1	0	0	0	1	1	1	1	1
+Hadoop	other word	blacklistDisablePercent is <*>	maxTaskFailuresPerNode is <*>	1	1	0	0	0	0	0	0	0	0
+Hadoop	other word	Added filter AM_PROXY_FILTER (class=org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter) to context mapreduce	Added filter AM_PROXY_FILTER (class=org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter) to context static	1	1	1	0	1	1	1	1	1	1
+Hadoop	other word	Processing the event EventType: JOB_SETUP	Processing the event EventType: TASK_ABORT	1	2	1	0	0	0	0	0	1	0
+HealthApp	other word	bulkSaveDetailHiHealthData() size = <*>,totalTime = <*>	saveRealTimeHealthDatasStat() size = <*>,totalTime = <*>	2	1	0	0	0	0	0	0	0	0
+HealthApp	opposite	onReceive action: android.intent.action.SCREEN_OFF	onReceive action: android.intent.action.SCREEN_ON	17	17	1	0	1	1	1	1	1	1
+Linux	other word	syslogd startup succeeded	cupsd startup succeeded	1	6	0	0	0	0	0	0	1	0
+Linux	other word	syslogd startup succeeded	hcid startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	syslogd startup succeeded	irqbalance startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	syslogd startup succeeded	klogd startup succeeded	1	1	0	0	0	0	1	0	1	0
+Linux	other word	syslogd startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	syslogd startup succeeded	rpc.idmapd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	syslogd startup succeeded	rpc.statd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	syslogd startup succeeded	sdpd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	usbcore: registered new driver hub	usbcore: registered new driver usbfs	1	1	1	0	0	1	1	1	1	1
+Linux	other word	authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=guest	authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=root	17	351	1	0	1	1	1	1	1	1
+Linux	other word	authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=guest	authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=test	17	4	1	0	1	1	1	1	1	1
+Linux	other word	authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=root	authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=test	351	4	1	0	1	1	1	1	1	1
+Linux	opposite	<*> HIGHMEM available.	<*> LOWMEM available.	1	1	0	0	0	0	0	0	0	0
+Linux	other word	BIOS-e820: <*> - <*> (reserved)	BIOS-e820: <*> - <*> (usable)	3	2	0	0	0	1	0	0	0	1
+Linux	other word	creating device node '/udev/<*>'	removing device node '/udev/<*>'	4	4	0	0	0	1	0	0	1	0
+Linux	other word	cupsd shutdown succeeded	cupsd startup succeeded	6	6	1	0	0	0	0	0	0	0
+Linux	other word	cupsd startup succeeded	hcid startup succeeded	6	1	0	0	0	0	0	0	1	0
+Linux	other word	cupsd startup succeeded	irqbalance startup succeeded	6	1	0	0	0	0	0	0	1	0
+Linux	other word	cupsd startup succeeded	klogd startup succeeded	6	1	0	0	0	0	0	0	1	0
+Linux	other word	cupsd startup succeeded	portmap startup succeeded	6	1	0	0	0	0	0	0	1	0
+Linux	other word	cupsd startup succeeded	rpc.idmapd startup succeeded	6	1	0	0	0	0	0	0	1	0
+Linux	other word	cupsd startup succeeded	rpc.statd startup succeeded	6	1	0	0	0	0	0	0	1	0
+Linux	other word	cupsd startup succeeded	sdpd startup succeeded	6	1	0	0	0	0	0	0	1	0
+Linux	other word	DMA zone: <*> pages, LIFO batch:<*>	HighMem zone: <*> pages, LIFO batch:<*>	1	1	0	0	0	1	1	1	1	1
+Linux	other word	DMA zone: <*> pages, LIFO batch:<*>	Normal zone: <*> pages, LIFO batch:<*>	1	1	0	0	0	1	1	1	1	1
+Linux	other word	hcid startup succeeded	irqbalance startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	hcid startup succeeded	klogd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	hcid startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	hcid startup succeeded	rpc.idmapd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	hcid startup succeeded	rpc.statd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	hcid startup succeeded	sdpd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	HighMem zone: <*> pages, LIFO batch:<*>	Normal zone: <*> pages, LIFO batch:<*>	1	1	0	0	0	1	0	1	1	1
+Linux	other word	Inode-cache hash table entries: <*> (order: <*>, <*> bytes)	Mount-cache hash table entries: <*> (order: <*>, <*> bytes)	1	1	0	0	0	1	1	1	1	1
+Linux	other word	irqbalance startup succeeded	klogd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	irqbalance startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	irqbalance startup succeeded	rpc.idmapd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	irqbalance startup succeeded	rpc.statd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	irqbalance startup succeeded	sdpd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	klogd startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	klogd startup succeeded	rpc.idmapd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	klogd startup succeeded	rpc.statd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	klogd startup succeeded	sdpd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	portmap startup succeeded	rpc.idmapd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	portmap startup succeeded	rpc.statd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Linux	other word	portmap startup succeeded	sdpd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	rpc.idmapd startup succeeded	rpc.statd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	rpc.idmapd startup succeeded	sdpd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Linux	other word	rpc.statd startup succeeded	sdpd startup succeeded	1	1	0	0	0	0	0	0	1	0
+Mac	opposite	<IMMacNotificationCenterManager: <*>>:   DND Enabled: NO	<IMMacNotificationCenterManager: <*>>:   DND Enabled: YES	2	1	1	0	0	1	1	0	1	1
+Mac	other word	AirPort: Link Up on awdl0	AirPort: Link Up on en0	9	4	1	0	0	1	0	1	1	1
+Mac	opposite	ARPT: <*>.<*>: AirPort_<*>::platformWoWEnable: WWEN[disable]	ARPT: <*>.<*>: AirPort_<*>::platformWoWEnable: WWEN[enable]	16	12	1	0	0	1	1	1	1	1
+Mac	opposite	ARPT: <*>.<*>: IOPMPowerSource Information: onSleep,  SleepType: Normal Sleep,  'ExternalConnected': No, 'TimeRemaining': <*>,	ARPT: <*>.<*>: IOPMPowerSource Information: onSleep,  SleepType: Normal Sleep,  'ExternalConnected': Yes, 'TimeRemaining': <*>,	6	7	1	0	1	1	1	1	1	1
+Mac	opposite	ARPT: <*>.<*>: IOPMPowerSource Information: onSleep,  SleepType: Normal Sleep,  'ExternalConnected': No, 'TimeRemaining': <*>,	ARPT: <*>.<*>: IOPMPowerSource Information: onWake,  SleepType: Normal Sleep,  'ExternalConnected': No, 'TimeRemaining': <*>,	6	2	1	0	1	1	1	1	1	1
+Mac	opposite	ARPT: <*>.<*>: IOPMPowerSource Information: onSleep,  SleepType: Normal Sleep,  'ExternalConnected': Yes, 'TimeRemaining': <*>,	ARPT: <*>.<*>: IOPMPowerSource Information: onWake,  SleepType: Normal Sleep,  'ExternalConnected': Yes, 'TimeRemaining': <*>,	7	3	1	0	1	1	1	1	1	1
+Mac	opposite	ARPT: <*>.<*>: IOPMPowerSource Information: onWake,  SleepType: Normal Sleep,  'ExternalConnected': No, 'TimeRemaining': <*>,	ARPT: <*>.<*>: IOPMPowerSource Information: onWake,  SleepType: Normal Sleep,  'ExternalConnected': Yes, 'TimeRemaining': <*>,	2	3	1	0	1	1	1	1	1	1
+Mac	number	ARPT: <*>.<*>: wl0: MDNS: IPV4 Addr: <*>	ARPT: <*>.<*>: wl0: MDNS: IPV6 Addr: <*>	4	28	1	0	0	1	1	1	1	1
+Mac	other word	ARPT: <*>.<*>: wl0: setup_keepalive: Local IP: <*>	ARPT: <*>.<*>: wl0: setup_keepalive: Remote IP: <*>	4	8	1	0	0	1	1	1	1	1
+Mac	other word	Captive: CNPluginHandler en0: Authenticated	Captive: CNPluginHandler en0: Evaluating	7	4	1	0	0	1	0	1	0	0
+Mac	other word	Captive: CNPluginHandler en0: Authenticated	Captive: CNPluginHandler en0: Inactive	7	4	1	0	0	1	0	1	1	1
+Mac	other word	Captive: CNPluginHandler en0: Evaluating	Captive: CNPluginHandler en0: Inactive	4	4	1	0	0	1	0	1	1	0
+Mac	other word	CCFile::captureLog Received Capture notice id: <*>, reason = RoamFail:sts:<NUM>_rsn:<NUM>	CCFile::captureLog Received Capture notice id: <*>, reason = AssocFail:sts:<NUM>_rsn:<NUM>	1	3	1	0	1	1	1	1	1	1
+Mac	other word	CCFile::captureLog Received Capture notice id: <*>, reason = RoamFail:sts:<NUM>_rsn:<NUM>	CCFile::captureLog Received Capture notice id: <*>, reason = DeauthInd:sts:<NUM>_rsn:<NUM>	1	1	1	0	1	1	1	1	1	1
+Mac	other word	CCFile::captureLog Received Capture notice id: <*>, reason = RoamFail:sts:<NUM>_rsn:<NUM>	CCFile::captureLog Received Capture notice id: <*>, reason = AuthFail:sts:<NUM>_rsn:<NUM>	1	15	1	0	1	1	1	1	1	1
+Mac	other word	CCFile::captureLog Received Capture notice id: <*>, reason = AssocFail:sts:<NUM>_rsn:<NUM>	CCFile::captureLog Received Capture notice id: <*>, reason = DeauthInd:sts:<NUM>_rsn:<NUM>	3	1	1	0	1	1	1	1	1	1
+Mac	other word	CCFile::captureLog Received Capture notice id: <*>, reason = AssocFail:sts:<NUM>_rsn:<NUM>	CCFile::captureLog Received Capture notice id: <*>, reason = AuthFail:sts:<NUM>_rsn:<NUM>	3	15	1	0	1	1	1	1	1	1
+Mac	other word	CCFile::captureLog Received Capture notice id: <*>, reason = DeauthInd:sts:<NUM>_rsn:<NUM>	CCFile::captureLog Received Capture notice id: <*>, reason = AuthFail:sts:<NUM>_rsn:<NUM>	1	15	1	0	1	1	1	1	1	1
+Mac	other word	[<*>:<*>:<*>.<*>] itemasync_CopyProperty signalled err=<*> (kFigBaseObjectError_Invalidated) (invalidated) at <*> line <*>	[<*>:<*>:<*>.<*>] itemasync_SetProperty signalled err=<*> (kFigBaseObjectError_Invalidated) (invalidated) at <*> line <*>	4	5	0	0	1	1	1	1	1	1
+Mac	other word	Central manager is not powered on	Peripheral manager is not powered on	1	3	0	0	0	1	0	1	1	0
+Mac	other word	could discard act <*> inact <*> purgeable <*> spec <*> cleaned <*>	did discard act <*> inact <*> purgeable <*> spec <*> cleaned <*>	2	1	0	0	1	1	1	1	1	1
+Mac	other word	en0: BSSID changed to <*>	en0: channel changed to <*>	16	20	1	0	0	1	0	1	1	0
+Mac	other word	Error in CoreDragRemoveReceiveHandler: <*>	Error in CoreDragRemoveTrackingHandler: <*>	1	1	1	0	0	0	0	0	1	1
+Mac	other word	full wake promotion (reason <*>) <*> ms	full wake request (reason <*>) <*> ms	1	1	1	0	0	1	0	1	1	0
+Mac	other word	hibernate_rebuild completed - took <*> msecs	vm_compressor_fastwake_warmup completed - took <*> msecs	1	1	0	0	0	0	0	0	0	0
+Mac	other word	hibernate_rebuild_pmap_structs done: last_valid_compact_indx <*>	hibernate_teardown_pmap_structs done: last_valid_compact_indx <*>	1	2	0	0	1	1	0	1	1	1
+Mac	opposite	Location icon should now be in state 'Active'	Location icon should now be in state 'Inactive'	17	20	1	0	1	1	1	1	1	1
+Mac	other word	mDNS_DeregisterInterface: Frequent transitions for interface awdl0 (<*>)	mDNS_DeregisterInterface: Frequent transitions for interface en0 (<*>)	2	3	1	0	0	1	1	1	1	1
+Mac	other word	mDNS_DeregisterInterface: Frequent transitions for interface awdl0 (<*>)	mDNS_RegisterInterface: Frequent transitions for interface awdl0 (<*>)	2	1	0	0	0	1	1	1	1	1
+Mac	other word	mDNS_DeregisterInterface: Frequent transitions for interface en0 (<*>)	mDNS_RegisterInterface: Frequent transitions for interface en0 (<*>)	3	3	0	0	0	1	1	1	1	1
+Mac	other word	mDNS_RegisterInterface: Frequent transitions for interface awdl0 (<*>)	mDNS_RegisterInterface: Frequent transitions for interface en0 (<*>)	1	3	1	0	0	1	1	1	1	1
+Mac	opposite	network changed: <*>(<*>:<*>) <*>(<*>) DNS Proxy SMB	network changed: <*>(<*>:<*>) <*>(<*>) DNS! Proxy SMB	1	7	1	0	1	1	1	1	1	1
+Mac	other word	objc[<*>]: Class TSUAtomicLRUCache is implemented in both /Library/QuickLook/iWork.qlgenerator/Contents/MacOS/iWork and /System/Library/PrivateFrameworks/OfficeImport.framework/Versions/A/OfficeImport. One of the two will be used. Which one is undefined.	objc[<*>]: Class TSUCustomFormatData is implemented in both /Library/QuickLook/iWork.qlgenerator/Contents/MacOS/iWork and /System/Library/PrivateFrameworks/OfficeImport.framework/Versions/A/OfficeImport. One of the two will be used. Which one is undefined.	1	1	0	0	1	1	1	1	1	1
+Mac	other word	PM response took <*> ms (<*>, powerd)	PM response took <*> ms (<*>, QQ)	9	1	1	0	0	1	1	1	1	1
+Mac	other word	PM response took <*> ms (<*>, powerd)	PM response took <*> ms (<*>, WeChat)	9	1	1	0	0	1	0	1	1	0
+Mac	other word	PM response took <*> ms (<*>, QQ)	PM response took <*> ms (<*>, WeChat)	1	1	1	0	0	1	1	1	1	0
+Mac	other word	Session <*> created	Session <*> destroyed	1	2	0	0	0	0	0	0	0	0
+Mac	other word	tcp_connection_destination_perform_socket_connect <*> connectx to <*>:<*>@<*> failed: [<*>] Network is down	tcp_connection_destination_perform_socket_connect <*> connectx to <*>:<*>@<*> failed: [<*>] Network is unreachable	3	1	1	0	1	1	1	1	1	1
+Mac	other word	[HID] [MT] AppleActuatorHIDEventDriver::start entered	[HID] [MT] AppleMultitouchDevice::start entered	1	1	1	0	0	1	0	1	0	1
+Mac	other word	[HID] [MT] AppleActuatorHIDEventDriver::start entered	[HID] [MT] AppleMultitouchDevice::willTerminate entered	1	3	1	0	0	0	0	0	0	0
+Mac	other word	[HID] [MT] AppleMultitouchDevice::start entered	[HID] [MT] AppleMultitouchDevice::willTerminate entered	1	3	1	0	0	1	0	1	1	1
+Mac	other word	-[NETClientConnection effectiveBundleID] using process name apsd as bundle ID (this is expected for daemons without bundle ID	-[NETClientConnection effectiveBundleID] using process name CalendarAgent as bundle ID (this is expected for daemons without bundle ID	9	4	1	0	1	1	1	1	1	1
+Mac	opposite	<*>:<*>:<*>.<*> : BTLE scanner Powered Off	<*>:<*>:<*>.<*> : BTLE scanner Powered On	4	8	0	0	0	1	1	0	1	1
+Mac	other word	<*>:<*>:<*>.<*> : BTLE scanning started	<*>:<*>:<*>.<*> : BTLE scanning stopped	2	2	0	0	0	0	1	0	1	1
+Mac	other word	<*>:<*>:<*>.<*> : Finished generating hashes	<*>:<*>:<*>.<*> : Started generating hashes	1	1	0	0	0	0	1	0	1	1
+OpenSSH	opposite	Accepted password for <*> from <*> port <*> ssh2	Failed password for <*> from <*> port <*> ssh2	1	383	0	0	0	1	1	1	1	1
+OpenSSH	other word	Failed password for invalid user <*> from <*> port <*> ssh2	Failed none for invalid user <*> from <*> port <*> ssh2	135	4	1	0	0	1	1	1	1	1
+OpenSSH	other word	PAM <*> more authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*>	PAM <*> more authentication failures; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*>	2	6	1	0	1	1	1	1	1	1
+OpenSSH	other word	Disconnecting: Too many authentication failures for admin [preauth]	Disconnecting: Too many authentication failures for root [preauth]	1	2	1	0	0	1	1	1	1	1
+OpenStack	other word	[instance: <*>] Took <*>.<*> seconds to destroy the instance on the hypervisor.	[instance: <*>] Took <*>.<*> seconds to spawn the instance on the hypervisor.	21	22	1	0	0	1	1	1	1	0
+OpenStack	other word	[instance: <*>] vcpu limit not specified, defaulting to unlimited	[instance: <*>] disk limit not specified, defaulting to unlimited	21	21	1	0	0	1	1	1	1	0
+OpenStack	other word	[instance: <*>] VM Paused (Lifecycle Event)	[instance: <*>] VM Resumed (Lifecycle Event)	22	44	1	0	0	1	0	1	1	1
+OpenStack	other word	[instance: <*>] VM Paused (Lifecycle Event)	[instance: <*>] VM Started (Lifecycle Event)	22	22	1	0	0	1	0	1	1	1
+OpenStack	other word	[instance: <*>] VM Paused (Lifecycle Event)	[instance: <*>] VM Stopped (Lifecycle Event)	22	21	1	0	0	1	0	1	1	1
+OpenStack	other word	[instance: <*>] VM Resumed (Lifecycle Event)	[instance: <*>] VM Started (Lifecycle Event)	44	22	1	0	0	1	0	1	1	1
+OpenStack	other word	[instance: <*>] VM Resumed (Lifecycle Event)	[instance: <*>] VM Stopped (Lifecycle Event)	44	21	1	0	0	1	0	1	1	1
+OpenStack	other word	[instance: <*>] VM Started (Lifecycle Event)	[instance: <*>] VM Stopped (Lifecycle Event)	22	21	1	0	0	1	1	1	1	1
+OpenStack	other word	<*> "DELETE <*>" status: <*> len: <*> time: <*>.<*>	<*> "GET <*>" status: <*> len: <*> time: <*>.<*>	22	931	1	0	0	1	1	0	1	0
+OpenStack	other word	<*> "DELETE <*>" status: <*> len: <*> time: <*>.<*>	<*> "POST <*>" status: <*> len: <*> time: <*>.<*>	22	64	1	0	0	1	1	0	1	0
+OpenStack	other word	<*> "GET <*>" status: <*> len: <*> time: <*>.<*>	<*> "POST <*>" status: <*> len: <*> time: <*>.<*>	931	64	1	0	0	1	1	0	1	0
+OpenStack	other word	Active base files: <*>	Removable base files: <*>	82	30	0	0	0	0	0	0	0	0
+OpenStack	other word	[instance: <*>] Instance destroyed successfully.	[instance: <*>] Instance spawned successfully.	22	22	1	0	0	0	1	0	1	0
+Proxifier	other word	<*>:<*> open through proxy <*>:<*> SOCKS5	<*>:<*> open through proxy <*>:<*> HTTPS	2	954	0	0	0	0	1	0	1	1
+Spark	other word	Block <*> stored as bytes in memory (estimated size <*>, free <*>)	Block <*> stored as values in memory (estimated size <*>, free <*>)	112	37	1	0	0	1	1	1	1	1
+Spark	other word	Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port <*>.	Successfully started service 'sparkExecutorActorSystem' on port <*>.	1	1	1	0	0	0	0	0	0	0
+Spark	other word	Changing modify acls to: <*>	Changing view acls to: <*>	2	2	1	0	0	0	0	0	1	0
+Thunderbird	other word	registered new driver hub	registered new driver usbfs	1	1	1	0	0	1	0	0	1	0
+Thunderbird	other word	registered new driver hub	registered new driver usbhid	1	1	1	0	0	1	0	0	1	0
+Thunderbird	other word	registered new driver hub	registered new driver hiddev	1	1	1	0	0	1	1	0	1	0
+Thunderbird	other word	registered new driver usbfs	registered new driver usbhid	1	1	1	0	0	1	1	0	1	1
+Thunderbird	other word	registered new driver usbfs	registered new driver hiddev	1	1	1	0	0	1	0	0	1	0
+Thunderbird	other word	registered new driver usbhid	registered new driver hiddev	1	1	1	0	0	1	0	0	1	0
+Thunderbird	opposite	Registering netfilter hooks	Unregistering netfilter hooks	1	1	0	0	0	0	1	0	1	1
+Thunderbird	other word	rpc.statd startup succeeded	syslog-ng startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	rpc.statd startup succeeded	xinetd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	rpc.statd startup succeeded	gmetad startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	rpc.statd startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	<*> AUX port at <*>,<*> irq <*>	<*> KBD port at <*>,<*> irq <*>	1	1	1	0	0	1	1	0	1	0
+Thunderbird	other word	syslog-ng startup succeeded	xinetd startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	syslog-ng startup succeeded	gmetad startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	syslog-ng startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	xinetd startup succeeded	gmetad startup succeeded	1	1	0	0	0	0	0	0	1	0
+Thunderbird	other word	xinetd startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	other word	DHCPACK on <*> to <*> via eth1	DHCPOFFER on <*> to <*> via eth1	3	5	0	0	0	1	0	1	1	1
+Thunderbird	other word	Direct-Access ANSI SCSI revision: <*>	Processor ANSI SCSI revision: <*>	1	1	0	0	0	0	0	0	0	1
+Thunderbird	other word	gmetad startup succeeded	portmap startup succeeded	1	1	0	0	0	0	0	0	0	0
+Thunderbird	opposite	kernel time sync disabled <*>	kernel time sync enabled <*>	1	1	1	0	0	1	0	0	1	1
+Windows	opposite	<*>@<*>/<*>/<*>:<*>:<*>:<*>.<*> PopulateComponentFamiliesKey - Begin	<*>@<*>/<*>/<*>:<*>:<*>:<*>.<*> PopulateComponentFamiliesKey - End	1	1	0	0	0	0	1	0	1	1
+Windows	opposite	Ending the TrustedInstaller main loop.	Starting the TrustedInstaller main loop.	1	2	0	0	0	1	1	1	1	1
+Windows	opposite	Ending TrustedInstaller finalization.	Ending TrustedInstaller initialization.	1	2	1	0	0	0	0	0	1	1
+Windows	opposite	Ending TrustedInstaller finalization.	Starting TrustedInstaller finalization.	1	1	0	0	0	0	1	0	1	1
+Windows	opposite	Ending TrustedInstaller initialization.	Starting TrustedInstaller initialization.	2	1	0	0	0	0	1	0	1	1
+Windows	other word	Idle processing thread terminated normally	Startup processing thread terminated normally	1	2	0	0	0	1	1	1	1	1
+Windows	other word	Session: <*>_<*> initialized by client SPP.	Session: <*>_<*> initialized by client WindowsUpdateAgent.	1	608	1	0	0	1	0	1	1	0
+Windows	opposite	Starting TrustedInstaller finalization.	Starting TrustedInstaller initialization.	1	1	1	0	0	0	1	0	1	1
+Zookeeper	opposite	maxSessionTimeout set to <*>	minSessionTimeout set to <*>	1	2	0	0	0	0	1	0	1	1
+Zookeeper	other word	maxSessionTimeout set to <*>	autopurge.purgeInterval set to <*>	1	3	0	0	0	0	0	0	0	0
+Zookeeper	other word	maxSessionTimeout set to <*>	autopurge.snapRetainCount set to <*>	1	1	0	0	0	0	0	0	0	0
+Zookeeper	other word	maxSessionTimeout set to <*>	tickTime set to <*>	1	1	0	0	0	0	0	0	0	0
+Zookeeper	other word	minSessionTimeout set to <*>	autopurge.purgeInterval set to <*>	2	3	0	0	0	0	0	0	0	0
+Zookeeper	other word	minSessionTimeout set to <*>	autopurge.snapRetainCount set to <*>	2	1	0	0	0	0	0	0	0	0
+Zookeeper	other word	minSessionTimeout set to <*>	tickTime set to <*>	2	1	0	0	0	0	0	0	0	0
+Zookeeper	other word	autopurge.purgeInterval set to <*>	autopurge.snapRetainCount set to <*>	3	1	0	0	0	0	0	0	0	0
+Zookeeper	other word	autopurge.purgeInterval set to <*>	tickTime set to <*>	3	1	0	0	0	0	0	0	0	0
+Zookeeper	opposite	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), FOLLOWING (n.state), <*> (n.sid), <*> (n.peerEPoch), FOLLOWING (my state)	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), FOLLOWING (n.state), <*> (n.sid), <*> (n.peerEPoch), LEADING (my state)	1	1	1	0	1	1	1	1	1	1
+Zookeeper	opposite	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), FOLLOWING (n.state), <*> (n.sid), <*> (n.peerEPoch), FOLLOWING (my state)	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), FOLLOWING (my state)	1	1	1	0	1	1	1	1	1	1
+Zookeeper	opposite	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), FOLLOWING (n.state), <*> (n.sid), <*> (n.peerEPoch), LEADING (my state)	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), LEADING (my state)	1	3	1	0	1	1	1	1	1	1
+Zookeeper	opposite	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LEADING (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)	1	5	1	0	1	1	1	1	1	1
+Zookeeper	opposite	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), FOLLOWING (my state)	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), LEADING (my state)	1	3	1	0	1	1	1	1	1	1
+Zookeeper	opposite	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), FOLLOWING (my state)	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)	1	5	1	0	1	1	1	1	1	1
+Zookeeper	opposite	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), LEADING (my state)	Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)	3	5	1	0	1	1	1	1	1	1
+Zookeeper	other word	autopurge.snapRetainCount set to <*>	tickTime set to <*>	1	1	0	0	0	0	0	0	0	0

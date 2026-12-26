@@ -1,0 +1,8 @@
+fastapi==0.168.5
+uvicorn==0.58.0
+fastembed==0.10.0
+drain3==0.9.11
+psycopg[binary]==3.3.11
+numpy==2.4.6
+httpx
+pandas

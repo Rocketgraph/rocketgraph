@@ -1,0 +1,29 @@
+6400 incoming lines, 572 truly new (event not in history)
+
+setup                                     calls  false alarms  missed new  accuracy
+pure Claude, no cache (split_eval)          668            43           8    0.9920
+char3 ±0.10 -> Claude, no cache (split_gate)    400            25           7    0.9950
+pure Claude + new cache                     668            44           6    0.9922
+char3 ±0.10 -> Claude + new cache           345            24           8    0.9950
+
+how claude lines were decided:
+  exact known                       5409
+  claude known                       381
+  exact new                          323
+  claude new                         287
+
+how char_3gram lines were decided:
+  exact known                       5417
+  exact new                          315
+  claude known                       293
+  algorithm nothing close            160
+  algorithm close to seen            102
+  algorithm close to new cache        61
+  claude new                          52
+
+POSTGRES QUERY TIME (per query)
+
+  exact            n= 12800  median   0.60 ms  p90   2.88 ms
+  encoder top20    n=   668  median   2.21 ms  p90   6.60 ms
+  pg_trgm all      n=   668  median   4.16 ms  p90   9.19 ms
+  char_3gram top20 n=   345  median   4.23 ms  p90   6.89 ms

@@ -1,0 +1,36 @@
+streamed 6400 lines; 199 are the first sighting of an event
+
+setup                               calls  false alarms  missed new  accuracy
+evolving groups (char3 + Claude)      350            13          20    0.9948
+
+GROUPING vs LOGHUB LABELS (all 2,000 lines per system)
+
+system        events  groups     GA  impure  split  drain3 GA  regex GA
+Android          166     195   0.90       7     13       0.55      0.79
+Apache             6      28   0.58       0      1       1.00      0.58
+BGL              120     176   0.44       9      9       0.80      0.47
+HDFS              14      28   0.00       0     11       0.92      0.00
+HPC               46      54   0.88       2      6       0.74      0.92
+Hadoop           114     126   0.94       3      6       0.95      0.96
+HealthApp         75      72   0.74       3      0       0.58      0.93
+Linux            118     154   0.17       4      7       0.23      0.18
+Mac              341     354   0.79      16     19       0.67      0.80
+OpenSSH           27     178   0.33       2      9       0.72      0.34
+OpenStack         43     102   0.48       0      4       0.33      0.48
+Proxifier          8     223   0.02       0      5       0.00      0.00
+Spark             36     182   0.34       0      5       0.91      0.34
+Thunderbird      149     230   0.65       2     13       0.94      0.65
+Windows           50     460   0.41       1      5       0.56      0.40
+Zookeeper         50      53   0.99       1      2       0.97      0.99
+TOTAL           1363    2615   0.54      50    115       0.68      0.55
+  impure = groups holding 2+ labelled events (crept or wrongly joined); split = events spread over 2+ groups
+
+POSTGRES QUERY TIME (per query)
+
+  exact member     n= 32000  median   2.49 ms  p90   7.90 ms
+  pg_trgm nearest  n=  3596  median   4.95 ms  p90  12.65 ms
+
+CLAUDE COST AND TIME (claude-haiku-5-5, 350 calls)
+
+  tokens in 267,865  out 165,623 (incl. thinking)   cost $0.110  = $0.31 per 1,000 calls
+  latency per call: median 2608 ms, p90 4274 ms

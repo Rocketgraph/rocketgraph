@@ -381,6 +381,64 @@ Rocketgraph is designed to run inside your network.
 | Azure Monitor | Roadmap |
 | GCP Cloud Logging | Roadmap |
 
+## New-or-seen detection services
+
+Separate from the Drain3 / Isolation Forest service above, four folders answer
+a narrower question: **is this log template new for this account, or seen
+before?** Each folder is self-contained. None changes the service above or the
+other folders; they import shared pieces read-only.
+
+| folder | what it is | port | state | recommended |
+|---|---|---|---|---|
+| [`newcheck/`](newcheck/README.md) | regex mask → exact match → char 3-gram → Claude only when unsure; 24 h "new" cache | 7822 | Postgres + `pg_trgm` | **yes**: best accuracy per Claude call |
+| [`patterns/`](patterns/README.md) | Drain3 templates + bge-small encoder; verdict known / variant / new | 7820 | Postgres + `pgvector` | no LLM, deterministic |
+| [`fuzzy/`](fuzzy/README.md) | `patterns/` with rapidfuzz edit distance instead of the encoder | 7821 | Postgres | no model at all |
+| [`regex/`](regex/README.md) | the `sre_mask` masker, six similarity matchers, and every benchmark script | – | – | research and evaluation |
+
+**Quick start (newcheck):**
+
+```bash
+cd ml/newcheck && python -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env    # DATABASE_URL, NEWCHECK_API_KEY, ANTHROPIC_API_KEY
+set -a; . ./.env; set +a; .venv/bin/uvicorn app:app --port 7822
+```
+
+Then `POST /v1/check` once with `"mode": "learn"` and on a schedule with
+`"mode": "check"`. Full API: [newcheck/README.md](newcheck/README.md).
+
+**Benchmark summary**: loghub 2k, 16 systems. Of 32,000 labelled lines, 80%
+are history and 6,400 are incoming, 572 of them truly new.
+
+| detector | Claude calls | false alarms | missed new | accuracy |
+|---|---|---|---|---|
+| exact template only | 0 | 481 | 0 | 0.925 |
+| Drain3 | 0 | 336 | 2 | 0.947 |
+| encoder (bge-small) alone | 0 | 21 | 137 | 0.975 |
+| char 3-gram alone | 0 | 34 | 93 | 0.980 |
+| fuzzy edit alone | 0 | 62 | 34 | 0.985 |
+| Claude Haiku 5.5 on every unmatched template | 668 | 43 | 8 | 0.992 |
+| **char 3-gram ±0.10 → Claude + new cache (`newcheck`)** | **345** | **24** | **8** | **0.995** |
+
+Sources: `regex/SPLIT_HAIKU_RESULTS.txt`, `regex/SPLIT_GATE_RESULTS.txt`,
+`regex/NEWCACHE_RESULTS.txt`. Edge cases (near-twin events such as
+`Accepted password` / `Failed password`): `regex/LOGHUB.md`. Agents working in
+this folder: read [AGENTS.md](AGENTS.md) first.
+
+### Reproducing the benchmarks
+
+```bash
+git clone https://github.com/logpai/loghub /tmp/loghub
+cd ml/regex && python -m venv .venv && .venv/bin/pip install -r requirements.txt
+export LOGHUB_DIR=/tmp/loghub ANTHROPIC_API_KEY=... DATABASE_URL=...   # Postgres with pg_trgm + pgvector
+.venv/bin/python split_eval.py        # pure Claude baseline and every matcher alone
+.venv/bin/python split_gate.py        # each matcher asks Claude when unsure
+.venv/bin/python stream_newcache.py   # the newcheck design
+```
+
+Claude answers are cached in `regex/llm_cache_claude-haiku-5-5.jsonl`, keyed by
+the question, so a rerun with the same model costs nothing. Delete the file to
+ask again. A full uncached run is about 3,000 calls, about $0.85 on Haiku 5.5.
+
 ## License
 
 Apache 2.0 (matches the parent Rocketgraph project). See [LICENSE.txt](../LICENSE.txt).

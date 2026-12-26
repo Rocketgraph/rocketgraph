@@ -1,0 +1,129 @@
+Part 1: 1058 loghub pairs (731 different, 327 same); asking claude-haiku-5-5 ...
+
+LOGHUB PAIRS, positive = DIFFERENT event (n=1058)
+
+method                    TP    FP    TN    FN    acc  bal acc  precision  recall
+exact                    731   327     0     0   0.69     0.50       0.69    1.00
+drain3                   575    76   251   156   0.78     0.78       0.88    0.79
+tfidf                    652   226   101    79   0.71     0.60       0.74    0.89
+word_ngram               495    68   259   236   0.71     0.73       0.88    0.68
+char_3gram               429   126   201   302   0.60     0.60       0.77    0.59
+fuzzy_edit               584   139   188   147   0.73     0.69       0.81    0.80
+fuzzy_set                366    60   267   365   0.60     0.66       0.86    0.50
+encoder                  424    70   257   307   0.64     0.68       0.86    0.58
+claude                   521    16   311   210   0.79     0.83       0.97    0.71
+
+BEST THRESHOLD per similarity method (tuned on this set, optimistic)
+
+  tfidf        768/1058 = 0.73 at 0.70
+  word_ngram   787/1058 = 0.74 at 0.62
+  char_3gram   745/1058 = 0.70 at 0.96
+  fuzzy_edit   781/1058 = 0.74 at 0.85
+  fuzzy_set    748/1058 = 0.71 at 0.94
+  encoder      780/1058 = 0.74 at 0.98
+
+RIGHT PER KIND OF PAIR
+
+kind            n      drain3       tfidf  word_ngram  char_3gram  fuzzy_edit   fuzzy_set     encoder      claude
+swap1         202         108         168          98         119         113          50         101         102
+swap2          89          55          79          55          65          73          49          39          41
+insert         20          20          12           9          11          14           1           9          17
+negation        1           1           1           0           1           1           0           1           1
+merged        419         391         392         333         233         383         266         274         360
+same event    327         251         101         259         201         188         267         257         311
+(flips)        57          16          37           9          11           9           3           5          39
+
+CLAUDE WRONG (226), first 25
+
+  [Android merged] want DIFFERENT
+      sending alarm Alarm{<ID> type <NUM> when <NUM> PendingIntent{<ID>: PendingIntentRecord{<ID> com.android.phone 
+      sending alarm Alarm{<ID> type <NUM> when <NUM> PendingIntent{<NUM>: PendingIntentRecord{<ID> android broadcast
+  [Android merged] want DIFFERENT
+      shouldBlockLocation ret:false
+      shouldBlockLocation ret:true
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=com.android.contacts.action.CHOOSE_SUB dat=tel:xxxxxxxxx
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.VIEW dat=<URL> typ=application/vnd
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=com.android.contacts.action.CHOOSE_SUB dat=tel:xxxxxxxxx
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.MAIN flg=<HEX> cmp=com.android.inc
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=com.android.contacts.action.CHOOSE_SUB dat=tel:xxxxxxxxx
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.tencent.mm/.plugin.base.stub.WXEntryActivi
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=com.android.contacts.action.CHOOSE_SUB dat=tel:xxxxxxxxx
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.android.systemui/.recents.RecentsActivity 
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.VIEW dat=<URL> typ=application/vnd
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.MAIN flg=<HEX> cmp=com.android.inc
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.VIEW dat=<URL> typ=application/vnd
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.tencent.mm/.plugin.base.stub.WXEntryActivi
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.VIEW dat=<URL> typ=application/vnd
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.android.systemui/.recents.RecentsActivity 
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.MAIN flg=<HEX> cmp=com.android.inc
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.tencent.mm/.plugin.base.stub.WXEntryActivi
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.MAIN flg=<HEX> cmp=com.android.inc
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.android.systemui/.recents.RecentsActivity 
+  [Android merged] want DIFFERENT
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.tencent.mm/.plugin.base.stub.WXEntryActivi
+      Skipping, withExcluded: false, tr.intent:Intent { flg=<HEX> cmp=com.android.systemui/.recents.RecentsActivity 
+  [Android merged] want DIFFERENT
+      START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=<HEX> cmp=com.example.andr
+      START u0 {act=com.tencent.mobileqq.action.MAINACTIVITY flg=<HEX> cmp=com.tencent.mobileqq/.activity.SplashActi
+  [Android merged] want DIFFERENT
+      START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=<HEX> cmp=com.example.andr
+      START u0 {flg=<HEX> cmp=com.tencent.mm/.ui.LauncherUI (has extras)} from uid <NUM> on display <NUM>
+  [Android merged] want DIFFERENT
+      START u0 {act=com.tencent.mobileqq.action.MAINACTIVITY flg=<HEX> cmp=com.tencent.mobileqq/.activity.SplashActi
+      START u0 {flg=<HEX> cmp=com.tencent.mm/.ui.LauncherUI (has extras)} from uid <NUM> on display <NUM>
+  [Android merged] want DIFFERENT
+      updateDimmedActivatedHideSensitive overlap:false
+      updateDimmedActivatedHideSensitive overlap:true
+  [Android swap1] want DIFFERENT
+      updateLightsLocked,mInCall =false,mScreenOn = true,ledNotification == null?false
+      updateLightsLocked,mInCall =false,mScreenOn = true,ledNotification == null?true
+  [Android swap1] want DIFFERENT
+      animateCollapsePanels:flags=<NUM>, force=false, delayed=false, mExpandedVisible=false
+      animateCollapsePanels:flags=<NUM>, force=false, delayed=false, mExpandedVisible=true
+  [Android merged] want DIFFERENT
+      animateCollapsePanels:flags=<NUM>, force=false, delayed=false, mExpandedVisible=false
+      animateCollapsePanels:flags=<NUM>, force=true, delayed=true, mExpandedVisible=true
+  [Android swap2] want DIFFERENT
+      animateCollapsePanels:flags=<NUM>, force=false, delayed=false, mExpandedVisible=true
+      animateCollapsePanels:flags=<NUM>, force=true, delayed=true, mExpandedVisible=true
+  [Android merged] want DIFFERENT
+      *** unregister callback for com.android.systemui.statusbar.policy.KeyguardMonitor@<ID>
+      *** unregister callback for null
+  [Android swap2] want DIFFERENT
+      disable: < expand icons* alerts system_info* back home recent clock navigationbar search quick_settings >
+  [Android insert] want DIFFERENT
+      enqueueNotificationInternal: pkg=com.tencent.mm id=<NUM> notification=Notification(pri=<NUM> contentView=null 
+      enqueueNotificationInternal: pkg=com.tencent.mobileqq id=<NUM> notification=Notification(pri=<NUM> contentView
+  [Android swap1] want DIFFERENT
+      flingToHeight: vel=<FLOAT>, expand=false, target=<FLOAT>, collapseSpeedUpFactor=<FLOAT>, expandBecauseOfFalsin
+      flingToHeight: vel=<FLOAT>, expand=true, target=<FLOAT>, collapseSpeedUpFactor=<FLOAT>, expandBecauseOfFalsing
+  [Android swap1] want DIFFERENT
+      interceptKeyTq keycode=4 interactive=true keyguardActive=false policyFlags=<HEX> down false canceled false
+      interceptKeyTq keycode=4 interactive=true keyguardActive=false policyFlags=<HEX> down true canceled false
+
+Part 2: 20 bench probes that need a judgement; asking claude-haiku-5-5 ...
+
+BENCH PROBES, positive = NEW (n=20)
+
+method                    TP    FP    TN    FN    acc  bal acc  precision  recall
+tfidf                     10     7     3     0   0.65     0.65       0.59    1.00
+word_ngram                 3     2     8     7   0.55     0.55       0.60    0.30
+char_3gram                 4     4     6     6   0.50     0.50       0.50    0.40
+fuzzy_edit                 4     5     5     6   0.45     0.45       0.44    0.40
+fuzzy_set                  2     2     8     8   0.50     0.50       0.50    0.20
+encoder                    2     1     9     8   0.55     0.55       0.67    0.20
+claude                    10     0    10     0   1.00     1.00       1.00    1.00
+
+CLAUDE COST AND TIME (claude-haiku-5-5, 1078 calls)
+
+  tokens in 316,614  out 253,773 (incl. thinking)   cost $0.159  = $0.15 per 1,000 calls
+  latency per call: median 1487 ms, p90 2747 ms

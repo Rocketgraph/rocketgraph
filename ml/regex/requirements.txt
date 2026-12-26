@@ -1,0 +1,6 @@
+rapidfuzz==4.0.1
+fastembed==0.10.0
+numpy==2.4.6
+anthropic==2.25.0
+psycopg[binary]==3.3.11
+drain3==0.9.11
