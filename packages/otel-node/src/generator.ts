@@ -97,9 +97,8 @@ function endpointAndHeaders(options: GeneratorOptions, ts: boolean, indent: stri
     lines.push(`${indent}// Self-hosted Grafana stack: no auth header needed.`);
     lines.push(`${indent}const HEADERS${headersType} = {};`);
   } else {
-    lines.push(`${indent}const HEADERS${headersType} = process.env.ROCKETGRAPH_API_KEY`);
-    lines.push(`${indent}  ? { Authorization: \`Bearer \${process.env.ROCKETGRAPH_API_KEY}\` }`);
-    lines.push(`${indent}  : {};`);
+    lines.push(`${indent}// Auth, if your backend needs it, comes from OTEL_EXPORTER_OTLP_HEADERS.`);
+    lines.push(`${indent}const HEADERS${headersType} = {};`);
   }
   return lines;
 }

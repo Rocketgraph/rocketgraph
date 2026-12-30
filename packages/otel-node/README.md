@@ -7,6 +7,31 @@ There are two modes:
 - **Agent mode** (default): a Claude-powered agent reads the code and writes the instrumentation.
 - **`--legacy`**: deterministic and pattern-based, with no LLM. Every edit is reproducible, and re-running it changes nothing, so it is safe for CI.
 
+## Starting from zero
+
+No telemetry yet, and no Grafana? Use Grafana Cloud's free tier as the backend:
+
+1. Create a free stack at grafana.com. On its **OpenTelemetry** page, copy the OTLP endpoint and the generated auth header.
+2. Point the SDK at it. These are the standard OpenTelemetry variables, so put them wherever your app gets its env:
+
+   ```bash
+   export OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp-gateway-<region>.grafana.net/otlp
+   export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <from the Grafana page>"
+   ```
+
+3. Instrument the service. `--force` skips the Grafana check, since the repo doesn't mention Grafana yet:
+
+   ```bash
+   export ANTHROPIC_API_KEY=...   # agent mode runs Claude on your own key
+   npx @rgraph/otel-node init --force
+   ```
+
+   No Anthropic key? Add `--legacy` for the deterministic, no-LLM version.
+
+4. Connect that Grafana stack to [Rocketgraph](https://rocketgraph.sh/connect). It starts learning your log patterns straight away.
+
+Running everything locally instead? `docker run -p 3000:3000 -p 4318:4318 grafana/otel-lgtm` gives you Grafana, Loki, Tempo and Prometheus in one container, and the default endpoint (`http://localhost:4318`) already points at it.
+
 ---
 
 ## 1. Grafana detection gate
@@ -142,7 +167,7 @@ How some of these values are set:
 | `--exporter otlp-http \| otlp-grpc \| console` | Exporter type (legacy `init`). |
 | `--skip-install`, `--dry-run` | Don't install packages / don't write files. |
 
-Agent mode needs `ROCKETGRAPH_API_KEY` (or `ANTHROPIC_API_KEY` for internal use). The agent is never allowed to read or write real `.env` files.
+Agent mode runs Claude on your own account: set `ANTHROPIC_API_KEY`. `--legacy` needs no key at all. The agent is never allowed to read or write real `.env` files.
 
 ## Examples
 

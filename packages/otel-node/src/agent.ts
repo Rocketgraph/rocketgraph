@@ -15,8 +15,9 @@ import { execSync } from "node:child_process";
 import type { GrafanaExporter } from "./grafana.js";
 import type { AiSdk } from "./ai.js";
 
-const ROCKETGRAPH_ENDPOINT = "https://ingress.us-east-2.rocketgraph.app";
-const ROCKETGRAPH_AI_URL = "https://ai-sre.rocketgraph.app";
+// With no Grafana stack detected, send to a local OpenTelemetry Collector or
+// Grafana Alloy. Rocketgraph reads from your backend; it does not ingest OTLP.
+const DEFAULT_OTLP_ENDPOINT = "http://localhost:4318";
 const AGENT_MODEL = "claude-sonnet-4-20250514";
 
 // ── Tools the agent can use ────────────────────────────────────────────────
@@ -277,10 +278,9 @@ export async function register() {
     const { PeriodicExportingMetricReader } = await import("@opentelemetry/sdk-metrics");
     const { BatchLogRecordProcessor, LoggerProvider } = await import("@opentelemetry/sdk-logs");
 
-    const ENDPOINT = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || "${ROCKETGRAPH_ENDPOINT}";
-    const HEADERS: Record<string, string> = process.env.ROCKETGRAPH_API_KEY
-      ? { Authorization: \\\`Bearer \\\${process.env.ROCKETGRAPH_API_KEY}\\\` }
-      : {};
+    const ENDPOINT = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || "${DEFAULT_OTLP_ENDPOINT}";
+    // Auth, if your backend needs it, comes from OTEL_EXPORTER_OTLP_HEADERS.
+    const HEADERS: Record<string, string> = {};
 
     const logExporter = new OTLPLogExporter({ url: \\\`\\\${ENDPOINT}/v1/logs\\\`, headers: HEADERS });
     const loggerProvider = new LoggerProvider({ processors: [new BatchLogRecordProcessor(logExporter)] });
@@ -318,8 +318,8 @@ export async function register() {
 
 function endpointSection(grafana: GrafanaExporter | null | undefined): string {
   if (!grafana) {
-    return `- OTLP endpoint: ${ROCKETGRAPH_ENDPOINT}
-- Auth: Bearer token via ROCKETGRAPH_API_KEY env var`;
+    return `- OTLP endpoint default: ${DEFAULT_OTLP_ENDPOINT} (a local OpenTelemetry Collector or Grafana Alloy), always overridable by OTEL_EXPORTER_OTLP_ENDPOINT
+- Auth: none in code. The OTel SDK reads OTEL_EXPORTER_OTLP_HEADERS if the backend needs a header. Use \`const HEADERS: Record<string, string> = {};\``;
   }
   const lines: string[] = [];
   lines.push(`This project sends telemetry to a Grafana stack (${grafana.kind}). Export OTLP over HTTP (http/protobuf) there, NOT to Rocketgraph.`);
@@ -334,7 +334,7 @@ function endpointSection(grafana: GrafanaExporter | null | undefined): string {
 }
 
 function envNamesFor(grafana: GrafanaExporter | null | undefined): string {
-  if (!grafana) return "  ROCKETGRAPH_API_KEY=your_key_here\n  OTEL_SERVICE_NAME={name from package.json}";
+  if (!grafana) return `  OTEL_EXPORTER_OTLP_ENDPOINT=${DEFAULT_OTLP_ENDPOINT}\n  OTEL_EXPORTER_OTLP_HEADERS=\n  OTEL_SERVICE_NAME={name from package.json}`;
   const lines = [`  OTEL_EXPORTER_OTLP_ENDPOINT=${grafana.endpoint}`, "  OTEL_SERVICE_NAME={name from package.json}"];
   for (const name of grafana.authEnvVars) lines.push(`  ${name}=`);
   return lines.join("\n");
@@ -442,9 +442,7 @@ const BAD_PATTERNS: Array<{ pattern: RegExp; fix: string }> = [
 
 export interface AgentOptions {
   projectDir: string;
-  /** Rocketgraph API token (rg_live_*) — proxied through ai.rocketgraph.app */
-  rocketgraphToken?: string;
-  /** Direct Anthropic API key — used if no rocketgraphToken provided */
+  /** The user's own Anthropic API key. The agent runs on their account. */
   anthropicKey?: string;
   log: (msg: string) => void;
   /** Detected Grafana exporter target; null when the gate was skipped with --force and nothing was found. */
@@ -455,11 +453,6 @@ export interface AgentOptions {
 }
 
 function makeClient(opts: AgentOptions): Anthropic {
-  // Prefer Rocketgraph proxy (user doesn't need their own Anthropic key)
-  // Fall back to direct Anthropic if they have their own key
-  if (opts.rocketgraphToken) {
-    return new Anthropic({ apiKey: opts.rocketgraphToken, baseURL: ROCKETGRAPH_AI_URL });
-  }
   return new Anthropic({ apiKey: opts.anthropicKey });
 }
 

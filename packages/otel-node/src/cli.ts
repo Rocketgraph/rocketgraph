@@ -145,11 +145,9 @@ function updateEnvExample(
   };
 }
 
-function getApiKeys(): { rocketgraphToken?: string; anthropicKey?: string } {
-  return {
-    rocketgraphToken: process.env.ROCKETGRAPH_API_KEY,
-    anthropicKey: process.env.ANTHROPIC_API_KEY, // internal/dev only
-  };
+function getApiKeys(): { anthropicKey?: string } {
+  // Agent mode runs Claude on the user's own Anthropic account.
+  return { anthropicKey: process.env.ANTHROPIC_API_KEY };
 }
 
 // ── init ────────────────────────────────────────────────────────────────────
@@ -182,9 +180,9 @@ program
     // ── Agent mode (default) ──────────────────────────────────────────
     if (!opts.legacy) {
       const keys = getApiKeys();
-      if (!keys.rocketgraphToken && !keys.anthropicKey) {
-        console.log(chalk.red("  Missing ROCKETGRAPH_API_KEY environment variable.\n"));
-        console.log(chalk.dim("  Get your key at https://rocketgraph.app/settings"));
+      if (!keys.anthropicKey) {
+        console.log(chalk.red("  Missing ANTHROPIC_API_KEY environment variable.\n"));
+        console.log(chalk.dim("  Agent mode uses your own Claude key: https://console.anthropic.com/settings/keys"));
         console.log(chalk.dim("  Or run with --legacy for template mode (no AI).\n"));
         process.exit(1);
       }
@@ -194,7 +192,6 @@ program
       try {
         const summary = await runAgent({
           projectDir,
-          rocketgraphToken: keys.rocketgraphToken,
           anthropicKey: keys.anthropicKey,
           grafana: verdict.exporter,
           ai: Boolean(opts.ai),
@@ -348,9 +345,9 @@ program
 
     if (!opts.legacy) {
       const keys = getApiKeys();
-      if (!keys.rocketgraphToken && !keys.anthropicKey) {
-        console.log(chalk.red("  Missing ROCKETGRAPH_API_KEY environment variable.\n"));
-        console.log(chalk.dim("  Get your key at https://rocketgraph.app/settings, or run with --legacy.\n"));
+      if (!keys.anthropicKey) {
+        console.log(chalk.red("  Missing ANTHROPIC_API_KEY environment variable.\n"));
+        console.log(chalk.dim("  Agent mode uses your own Claude key, or run with --legacy.\n"));
         process.exit(1);
       }
     }
@@ -373,7 +370,6 @@ program
       const { runInstrumentAgent } = await import("./agent.js");
       const summary = await runInstrumentAgent({
         projectDir,
-        rocketgraphToken: keys.rocketgraphToken,
         anthropicKey: keys.anthropicKey,
         grafana: verdict.exporter,
         ai,
