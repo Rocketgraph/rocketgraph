@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    environment:
+      DD_AGENT_HOST: datadog
+  postgres:
+    image: postgres:16
+  datadog:
+    image: gcr.io/datadoghq/agent:7
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
